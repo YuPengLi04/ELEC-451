@@ -1,0 +1,19 @@
+*** SPICE deck for cell inv{sch} from library elec451
+*** Created on Sun Jan 11, 2026 14:29:16
+*** Last revised on Sun Jan 11, 2026 15:32:06
+*** Written on Sun Jan 11, 2026 15:36:40 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+.global gnd vdd
+
+*** TOP LEVEL CELL: inv{sch}
+Mnmos@0 net@6 a gnd gnd NMOS L=0.6U W=0.9U
+Mpmos@0 vdd a net@6 vdd PMOS L=0.6U W=1.8U
+
+* Spice Code nodes in cell cell 'inv{sch}'
+.include C5_models.txt
+Vdd vdd gnd 5
+Vin a gnd PULSE 0 5 1n 0.1n 0.1n 0.4n 1n
+.tran 3n
+.END

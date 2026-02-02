@@ -1,0 +1,23 @@
+*** SPICE deck for cell lab1{lay} from library elec451
+*** Created on Wed Jan 28, 2026 12:55:54
+*** Last revised on Wed Jan 28, 2026 13:55:03
+*** Written on Wed Jan 28, 2026 13:55:19 by Electric VLSI Design System, version 9.08
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** TOP LEVEL CELL: lab1{lay}
+Mnmos@0 gnd b net@2 gnd NMOS L=0.6U W=4.2U AS=4.455P AD=6.03P PS=10.8U PD=13.8U
+Mnmos@1 net@2 a h gnd NMOS L=0.6U W=4.2U AS=6.39P AD=4.455P PS=14.8U PD=10.8U
+Mnmos@2 h c gnd gnd NMOS L=0.6U W=4.2U AS=6.03P AD=6.39P PS=13.8U PD=14.8U
+Mpmos@0 net@12 b vdd vdd PMOS L=0.6U W=8.4U AS=9.765P AD=8.7P PS=22.2U PD=19.6U
+Mpmos@2 vdd a net@12 vdd PMOS L=0.6U W=8.4U AS=8.7P AD=9.765P PS=19.6U PD=22.2U
+Mpmos@3 h c net@12 vdd PMOS L=0.6U W=8.4U AS=8.7P AD=6.39P PS=19.6U PD=14.8U
+
+* Spice Code nodes in cell cell 'lab1{lay}'
+.include C5_models.txt
+Vdd vdd gnd 5
+Vin1 a gnd PULSE 0 5 1n 0.1n 0.1n 3.9n 8n
+Vin2 b gnd PULSE 0 5 1n 0.11n 0.11n 1.9n 4n
+Vin3 c gnd PULSE 0 5 1n 0.12n 0.12n 0.9n 2n
+.tran 9n
+.END
